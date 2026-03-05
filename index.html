@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>花蓮縣秀林消防衛生大量傷患演練時序表</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-fire: #e74c3c;
+            /* 消防紅 */
+            --accent-health: #27ae60;
+            /* 衛生綠 */
+            --accent-cmd: #2980b9;
+            /* 指揮藍 */
+            --bg-color: #f4f6f7;
+            --card-bg: #ffffff;
+            --highlight-bg: #fff9c4;
+            --highlight-text: #d32f2f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: #333;
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        /* --- Header Section --- */
+        header {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .scenario-box {
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px auto;
+            max-width: 800px;
+            text-align: left;
+            font-size: 0.95rem;
+            border-left: 5px solid #c0392b;
+        }
+
+        .scenario-title {
+            font-weight: bold;
+            color: #c0392b;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .target-audience {
+            font-size: 0.85rem;
+            margin-top: 10px;
+            opacity: 0.9;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px;
+            border-radius: 4px;
+            display: inline-block;
+            text-align: left;
+        }
+
+        /* --- Timeline Container --- */
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        /* --- Card Design --- */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #ddd;
+            position: relative;
+            transition: transform 0.2s;
+        }
+
+        .card.has-question {
+            border-left-color: #f1c40f;
+            /* 黃色警示 */
+            box-shadow: 0 0 15px rgba(241, 196, 15, 0.4);
+            animation: pulse-border 2s infinite;
+        }
+
+        @keyframes pulse-border {
+            0% {
+                box-shadow: 0 0 5px rgba(241, 196, 15, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 20px rgba(241, 196, 15, 0.7);
+            }
+
+            100% {
+                box-shadow: 0 0 5px rgba(241, 196, 15, 0.4);
+            }
+        }
+
+        .time-badge {
+            background: #34495e;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .actor-tag {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 8px;
+            color: white;
+        }
+
+        /* Actor Colors */
+        .actor-fire {
+            background-color: var(--accent-fire);
+        }
+
+        .actor-health {
+            background-color: var(--accent-health);
+        }
+
+        .actor-cmd {
+            background-color: var(--accent-cmd);
+        }
+
+        .actor-default {
+            background-color: #7f8c8d;
+        }
+
+        .inject-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: #7f8c8d;
+            margin-top: 10px;
+            margin-bottom: 4px;
+            font-weight: bold;
+        }
+
+        .content-block {
+            font-size: 0.95rem;
+            color: #444;
+            white-space: pre-line;
+            /* 保留換行 */
+        }
+
+        .idmat-box {
+            background-color: #e8f6f3;
+            border: 1px solid #a2d9ce;
+            border-radius: 6px;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        .note-text {
+            font-size: 0.85rem;
+            color: #888;
+            font-style: italic;
+            margin-top: 8px;
+        }
+
+        /* --- Question Mark Highlighting --- */
+        .highlight-alert {
+            background-color: var(--highlight-bg);
+            color: var(--highlight-text);
+            font-weight: bold;
+            padding: 2px 5px;
+            border-radius: 4px;
+            border: 1px dashed var(--highlight-text);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.85rem;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            z-index: 100;
+        }
+
+        /* --- Responsive Tweaks --- */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.2rem;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            .inject-title {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>花蓮縣秀林消防衛生大量傷患演練時序表</h1>
+
+        <div class="target-audience">
+            <strong>參演人員：</strong> 花蓮縣消防局、秀林鄉衛生所、花蓮縣衛生局及其他演習相關協調與指導人員
+        </div>
+
+        <div class="scenario-box">
+            <span class="scenario-title">演習情境背景</span>
+            115年3月6日下午12時45分，花蓮工務段花蓮分駐所集結了新城與花蓮道班共計15名工程人員，於新城火車站內執行第1A道岔抽換工程。當工程團隊正專注於軌道旁進行道岔組件的組裝作業時，一輛沿正線南下的8864次電車線維修車突駛入該施工路段。因不明原因，維修車未能及時煞停與避讓，直接由側向猛烈撞擊正在軌道旁施工的道班人群，導致現場多名工人閃避不及遭逢重創，倒臥於軌道區及月台邊緣，現場瞬間失去控制，隨即引發大量傷病患之緊急救援需求。
+        </div>
+    </header>
+
+    <div class="container" id="flow-container">
+    </div>
+
+    <footer>
+        演練規劃團隊 - 衛生福利部東區緊急醫療應變中心
+    </footer>
+
+    <script>
+        // --- 1. 定義資料 (來自 Excel/CSV) ---
+        // 為了方便，這裡直接將資料結構化。若有問號 ? 程式會自動變色。
+        const drillData = [
+            {
+
+                inject: "[狀況發布] 新城火車站軌道發生撞擊事故，現場有多人倒臥。",
+                actor: "119 指揮中心",
+                action: "1. 受理報案，派遣轄區新秀分隊前往。",
+                idmat: "• 消防局使用 119 派遣系統發出出勤指令",
+                note: ""
+            },
+            {
+
+                inject: "轄區分隊抵達現場。現場為軌道區，需確認斷電。",
+                actor: "花蓮縣消防局新秀分隊 EMTP",
+                action: "1. 初步回報傷亡預估 (約10-15人)。\n2. 判定啟動大量傷病患機制。",
+                idmat: "",
+                note: ""
+            },
+            {
+
+                inject: "接獲大傷通報，啟動跨局處支援。",
+                actor: "119 指揮中心 / 衛生局",
+                action: "1. 消防局的指揮科(119)啟動消防局大量傷患應變，並撥打緊醫專線通報花蓮縣衛生局醫政科值班人員。\n2. 花蓮縣衛生局：科長通知秀林鄉衛生所主任DMAT先遣小組出勤，醫政科成立臨時應變群組，擔任支援工作。\n3. 衛生所DMAT先遣小組應先進行ICS分工，並回報臨時群組，整備相關用物與設備後至現場與消防交接，進行傷患處置。",
+                idmat: "• 衛生局辰華接獲119通報後回報科長，科長經局長裁示啟動衛生所DMAT先遣小組前往受災地執行任務，同步啟動北區醫院大傷整備，大傷系統開案。\n• 醫政科蔡宛純負責iDMAT後台【建立災點】，監測進度\n1. 開啟 iDMAT 1.0 後台。\n2. 建立「新增災害事件」。\n3. 定位新城火車站為受災地點。\n4. 設定案件分類為「陸上交通事故」。\n• 醫政科蔡宛純使用 iDMAT派遣衛生所人員出勤\n• 先遣小組與消防交接整合後，醫政科蔡宛純將消防員(檢傷.後送)加入指派",
+                note: "醫政科宛純開完後要跟消防局大量傷患應變小組通知可以使用iDMAT1.0"
+            },
+            {
+
+                inject: "消防局大傷應變小組抵達後搭設大傷帳篷。",
+                actor: "消防局檢傷人員",
+                action: "1. 擇定大傷站位置並搭設大傷帳篷。\n2. 進行 START 快速檢傷法。\n3. 處置傷患。",
+                idmat: "",
+                note: "衛生所抵達前請攜帶出勤裝備及並且要跟消防局的救護指揮官確認衛生消防聯合大傷站位置"
+            },
+            {
+
+                inject: "秀林鄉衛生所DMAT抵達",
+                actor: "衛生所帶隊官",
+                action: "1. 向消防救護現場指揮官報到。\n2. 確認大傷站位置。\n3. 完成現場線上評估，設置治療區",
+                idmat: "• 衛生所可在臨時應變群組回報 確認iDMAT 系統是否能看到檢傷資料\n• 現場醫療指揮官協調並分配任務：消防負責搬運與檢傷、後送，衛生所負責醫療處置、計畫組。",
+                note: "檢傷完成後台不會馬上有資料，要完成傷患個人資料1.0後台才會跑出資料"
+            },
+            {
+
+                inject: "模擬傷患(模擬者自行走到會場入口處)陸續由消防局搬運或是陪同進入醫療站",
+                actor: "秀林衛生所 護理師/醫師",
+                action: "1. 消防檢傷為傷患帶手圈 QR Code 讀取資料。(所以衛生所人員應該給檢傷消防員一袋手圈備用)\n2. 進行醫療處置 (給氧、針刺減壓、包紮止血骨折固定。\n3. 手機登打病歷。",
+                idmat: "【病歷登打流程】\n1. 掃描：掃描手圈，帶出檢傷資料。\n2. 主訴/傷情：點選選單 (如：創傷-氣血胸)。\n3. 處置：勾選「氧氣治療」、「靜脈輸液」。\n4. 給藥：勾選給予藥物及備註。\n5. 送出：資料即時上傳雲端。",
+                note: "請衛生所出勤人員在抵達前先分工誰負責使用手機登錄"
+            },
+            {
+
+                inject: "醫療處置與病歷登錄 (續)",
+                actor: "衛生所/消防局現場人員",
+                action: "持續進行處置與紀錄",
+                idmat: "• 在 iDMAT 中快速輸入生命徵象及受傷情形。\n• 系統會自動標記時間戳記。",
+                note: ""
+            },
+            {
+
+                inject: "確認還有多少傷患需要後送？",
+                actor: "消防局 後送官",
+                action: "1. 與檢傷、治療區確認還有多少傷患還在處置。\n2.指派現場支援救護車後送傷患到急救責任醫院。",
+                idmat: "【後送分流】\n• 若慈濟滿載，將黃/綠傷患分流至門諾或國軍花蓮總醫院、花蓮醫院。",
+                note: "演練當天請以輪送分配傷患後送至醫院"
+            },
+            {
+
+                inject: "救護車離開現場，送往醫院。",
+                actor: "消防局91",
+                action: "1. 確認受傷人數及傷患皆已後送。",
+                idmat: "• 掃描 傷患手圈QR Code，點選「後送」，選擇「後送醫院」。",
+                note: "勤務指揮中心會需要彙整傷患後送至醫院的動態"
+            },
+            {
+
+                inject: "所有傷患均已離開現場。",
+                actor: "現場指揮官＆衛生所帶隊官",
+                action: "1. 消防局確認傷患皆已後送完畢，回報勤務指揮中心。\n2. 由消防通知衛生所醫護搜救完成，衛生所跟衛生局回報現場已無緊急醫療需求，經衛生局後同意撤站。\n3. 消防局及衛生所進行現場清點人員、設備後即可離開。 ",
+                idmat: "• Dashboard 顯示：紅？/黃？/綠？ 皆已後送。\n• 產出自動化統計報表。",
+                note: ""
+            }
+        ];
+
+        // --- 2. 輔助函式 ---
+
+        // 判斷角色並回傳對應的 class
+        function getActorClass(actorName) {
+            if (!actorName) return 'actor-default';
+            if (actorName.includes('消防') || actorName.includes('119') || actorName.includes('EMTP')) return 'actor-fire';
+            if (actorName.includes('衛生') || actorName.includes('醫')) return 'actor-health';
+            if (actorName.includes('指揮')) return 'actor-cmd';
+            return 'actor-default';
+        }
+
+        // 處理文字中的換行與問號高亮
+        function formatText(text) {
+            if (!text) return '';
+            // 1. 將 \n 轉為 <br>
+            // 2. 偵測 ? 或 ？ 及其前方的底線或文字，套用高亮樣式
+            // 這裡的邏輯是：只要有問號，就將問號和它附近可能的填空處標記起來
+            // 或者簡單一點：將包含問號的整句或特定模式標記
+
+            let formatted = text.replace(/\n/g, '<br>');
+
+            // 針對 "___?" 或 "XXX?" 進行高亮
+            // Regex: 尋找 (任何字元) 接 (問號)
+            // 使用 replace callback 加上 span
+            formatted = formatted.replace(/([^\s<br>]*?[?？])/g, '<span class="highlight-alert">$1</span>');
+
+            return formatted;
+        }
+
+        // 檢查該物件是否有問號 (用於標記卡片邊框)
+        function hasQuestion(dataObj) {
+            const allText = (dataObj.actor + dataObj.action + dataObj.idmat + dataObj.note).toLowerCase();
+            return allText.includes('?') || allText.includes('？');
+        }
+
+        // --- 3. 渲染畫面 ---
+        const container = document.getElementById('flow-container');
+
+        drillData.forEach(item => {
+            const card = document.createElement('div');
+            // 如果有問號，加上 has-question class
+            const questionClass = hasQuestion(item) ? 'has-question' : '';
+            card.className = `card ${questionClass}`;
+
+            const actorClass = getActorClass(item.actor);
+
+            // 構建 HTML
+            let html = `
+            <div class="header-row">
+                ${item.time ? `<span class="time-badge">${item.time}</span>` : ''}
+                <span class="actor-tag ${actorClass}">${item.actor || '未指定'}</span>
+            </div>
+            <div class="inject-title">${formatText(item.inject)}</div>
+        `;
+
+            if (item.action) {
+                html += `
+                <div class="section-title">預期作為</div>
+                <div class="content-block">${formatText(item.action)}</div>
+            `;
+            }
+
+            if (item.idmat) {
+                html += `
+                <div class="idmat-box">
+                    <div class="section-title" style="color:#16a085; margin-top:0;">📱 iDMAT / 工具操作</div>
+                    <div class="content-block">${formatText(item.idmat)}</div>
+                </div>
+            `;
+            }
+
+            if (item.note) {
+                html += `
+                <div class="note-text">
+                    <strong>備註：</strong> ${formatText(item.note)}
+                </div>
+            `;
+            }
+
+            card.innerHTML = html;
+            container.appendChild(card);
+        });
+
+    </script>
+
+</body>
+
+</html>
